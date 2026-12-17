@@ -1,0 +1,33 @@
+export HF_ALLOW_CODE_EVAL=1
+
+# 1. Base Model (Skip if /workspace/cmpe252FinalProject/eval_base already exists!)
+lm_eval --model hf \
+    --model_args pretrained=meta-llama/Meta-Llama-3-8B,dtype=bfloat16 \
+    --tasks humaneval \
+    --confirm_run_unsafe_code \
+    --batch_size 16 \
+    --output_path /workspace/cmpe252FinalProject/eval_base
+
+# 2. LoRA Adapter
+lm_eval --model hf \
+    --model_args pretrained=meta-llama/Meta-Llama-3-8B,peft=/workspace/cmpe252FinalProject/lora/final_adapter,dtype=bfloat16 \
+    --tasks humaneval \
+    --confirm_run_unsafe_code \
+    --batch_size 16 \
+    --output_path /workspace/cmpe252FinalProject/eval_lora
+
+# 3. DoRA Adapter
+lm_eval --model hf \
+    --model_args pretrained=meta-llama/Meta-Llama-3-8B,peft=/workspace/cmpe252FinalProject/dora/final_adapter,dtype=bfloat16 \
+    --tasks humaneval \
+    --confirm_run_unsafe_code \
+    --batch_size 16 \
+    --output_path /workspace/cmpe252FinalProject/eval_dora
+
+# 4. QLoRA Adapter
+lm_eval --model hf \
+    --model_args pretrained=meta-llama/Meta-Llama-3-8B,peft=/workspace/cmpe252FinalProject/qlora/final_adapter,dtype=bfloat16 \
+    --tasks humaneval \
+    --confirm_run_unsafe_code \
+    --batch_size 16 \
+    --output_path /workspace/cmpe252FinalProject/eval_qlora
